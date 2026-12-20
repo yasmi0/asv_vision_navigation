@@ -1,0 +1,19 @@
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Log debug (dibuat ulang tiap run)
+output/*.txt
+scripts/output/*.txt
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
