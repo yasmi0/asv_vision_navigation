@@ -37,19 +37,19 @@ def generate_launch_description():
     nodeRobotStatePublisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        name='robot_state_publisher',                      # ← tambah ini
+        name='robot_state_publisher',                      
         parameters=[{'robot_description': robotDescription, 'use_sim_time': True}]
     )
 
     nodeFieldStatePublisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        name='field_state_publisher',                      # ← tambah ini
+        name='field_state_publisher',                      
         parameters=[{'robot_description': field_description, 'use_sim_time': True}],
         remappings=[('/robot_description', '/field_description')]
     )
 
-    # TF STATIS HANYA UNTUK LAPANGAN
+    # TF STATIS UNTUK LAPANGAN
     field_tf_node = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
@@ -60,7 +60,7 @@ def generate_launch_description():
         ]
     )
 
-    # JALANKAN GROUND TRUTH NODE
+    # GROUND TRUTH NODE
     ground_truth_node = Node(
         package='asv_vision_navigation',
         executable='ground_truth_tf.py',
@@ -68,7 +68,7 @@ def generate_launch_description():
         output='screen',
     )
 
-    # --- TAMBAHKAN NODE RVIZ DI SINI ---
+    # NODE RVIZ
     rviz_config_path = os.path.join(package_share_dir, 'config', 'asv_view.rviz')
     rviz_node = Node(
         package='rviz2',
@@ -76,7 +76,7 @@ def generate_launch_description():
         name='rviz2',
         output='screen',
         arguments=['-d', rviz_config_path],
-        parameters=[{'use_sim_time': True}] # Wajib agar RViz mengikuti waktu Gazebo
+        parameters=[{'use_sim_time': True}] 
     )
 
     spawnModelNodeGazebo = Node(
@@ -103,7 +103,7 @@ def generate_launch_description():
     launch_description.add_action(nodeRobotStatePublisher)
     launch_description.add_action(nodeFieldStatePublisher) 
     launch_description.add_action(field_tf_node)
-    launch_description.add_action(ground_truth_node) # Script penyelamat
+    launch_description.add_action(ground_truth_node) 
     launch_description.add_action(spawn_delayed)
     launch_description.add_action(start_gazebo_ros_bridge_cmd)
 
