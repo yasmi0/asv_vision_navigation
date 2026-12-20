@@ -23,7 +23,7 @@ Robot bernavigasi **hanya dengan kamera dan odometri**. Tidak ada GPS, tidak mem
 
 ## 1. Demo
 
-> Semua gambar dan video disimpan di folder `docs/media/`. Lihat [cara menambah media](#cara-menambah-gambar-dan-video-untuk-pembuat-readme).
+> Semua gambar dan video disimpan di folder `docs/media/`. 
 
 ### 1.1 Pergerakan robot di Gazebo
 
@@ -196,7 +196,7 @@ asv_vision_navigation/
 
 | File | Tugas |
 |---|---|
-| **`main.py`** | Node ROS 2 `asv_mission`. Berlangganan kamera dan odometri, mengubah odometri menjadi pose dunia, memanggil `Mission.update()` 30 kali per detik, lalu menerbitkan `/cmd_vel`. Menyimpan foto saat ada event `photo_blue` atau `photo_green`, dan mematikan node saat event `done`. |
+| **`main.py`** | Node ROS 2 `asv_mission`. Subscriber kamera dan odometri, mengubah odometri menjadi pose dunia, memanggil `Mission.update()` 30 kali per detik, lalu menerbitkan `/cmd_vel`. Menyimpan foto saat ada event `photo_blue` atau `photo_green`, dan mematikan node saat event `done`. |
 | **`mission.py`** | Penghubung dua fase. Selama gerbang belum 10, memanggil `GateNavigator`. Setelah 10, memanggil `CubeMission`. Mengembalikan `(v, w, event)`. |
 | **`config.py`** | Satu-satunya tempat parameter: nama topik, ukuran lapangan, parameter kamera, batas warna HSV, jarak foto, orbit, parkir, dan sakelar debug. Lihat [bagian 8](#8-konfigurasi-configpy). |
 | **`utils.py`** | Fungsi bantu: `wrap` (sudut ke −π..π), `clip` (batasi nilai), dan kelas `Log` (tulis log, bisa dimatikan lewat `DEBUG_LOG`). |
