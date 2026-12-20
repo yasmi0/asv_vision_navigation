@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <robot name="asv_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
   
-  <!-- Path mesh disesuaikan dengan foldermu -->
   <xacro:property name="mesh_path" value="file://$(find asv_vision_navigation)/model/meshes/" />
 
   <!-- ========================================== -->
@@ -31,7 +30,6 @@
         <color rgba="0.36 0.17 0.44 1.0" />
       </material>
     </visual>
-    <!-- Collision diubah jadi Box agar mesin fisika Gazebo stabil -->
     <collision>
       <origin xyz="0.01425 0 0.05557" rpy="0 0 0" />
       <geometry>
@@ -107,7 +105,7 @@
   </joint>
 
   <!-- ========================================== -->
-  <!-- IMU & KAMERA (Dipertahankan sesuai milikmu)-->
+  <!-- IMU & KAMERA                               -->
   <!-- ========================================== -->
   <link name="imu_link">
     <inertial>
@@ -152,7 +150,7 @@
   </joint>
 
   <!-- ========================================== -->
-  <!-- CASTER WHEEL (Kunci Anti-Slip)             -->
+  <!-- CASTER WHEEL                               -->
   <!-- ========================================== -->
   <link name="caster">
     <inertial>
@@ -184,7 +182,7 @@
       <left_joint>left</left_joint>
       <right_joint>right</right_joint>
       
-      <!-- JARAK RODA PRESISI DARI SOLIDWORKS -->
+      <!-- JARAK RODA PRESISI -->
       <wheel_separation>0.149</wheel_separation>
       <wheel_radius>0.034</wheel_radius>
       
@@ -217,13 +215,13 @@
     <mu2>2.0</mu2>
   </gazebo>
   
-  <!-- Fisika Caster (Sangat licin agar tidak menghambat) -->
+  <!-- Fisika Caster -->
   <gazebo reference="caster">
     <mu1>0.01</mu1>
     <mu2>0.01</mu2>
   </gazebo>
   
-  <!-- Cegah caster menyatu dengan bodi robot (menghindari gesekan aneh) -->
+  <!-- Cegah caster menyatu dengan bodi robot -->
   <gazebo reference="caster_joint">
     <preserveFixedJoint>true</preserveFixedJoint>
     <disableFixedJointLumping>true</disableFixedJointLumping>
