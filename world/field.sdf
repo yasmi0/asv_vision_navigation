@@ -2,7 +2,7 @@
 <sdf version="1.6">
   <world name="field">
 
-    <!-- ===== PLUGIN SYSTEM (WAJIB) ===== -->
+    <!-- ===== PLUGIN SYSTEM ===== -->
     <plugin filename="gz-sim-physics-system"
             name="gz::sim::systems::Physics"/>
     <plugin filename="gz-sim-user-commands-system"
@@ -14,7 +14,7 @@
       <render_engine>ogre2</render_engine>
     </plugin>
 
-    <!-- ===== KONFIGURASI PHYSICS (PENTING!) ===== -->
+    <!-- ===== KONFIGURASI PHYSICS ===== -->
     <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1.0</real_time_factor>
@@ -30,12 +30,10 @@
     </include>
 
     <!-- ========================================== -->
-    <!--  LAPANGAN 6 x 6 m (SKALA 1:5)              -->
-    <!--  SEMUA MODEL LANGSUNG DI BAWAH <world>     -->
-    <!--  (tidak di-nest di dalam model static)     -->
+    <!--  LAPANGAN 6 x 6 m                          -->
     <!-- ========================================== -->
 
-    <!-- LANTAI LAPANGAN (6 x 6 m) - visual saja -->
+    <!-- LANTAI LAPANGAN (6 x 6 m) -->
     <model name="lapangan_floor">
       <static>true</static>
       <pose>0 0 0.0002 0 0 0</pose>
@@ -74,7 +72,6 @@
 
     <!-- ========================================== -->
     <!-- BOLA BIRU - JALUR MENUJU FINISH            -->
-    <!-- 3 BARIS x 4 BOLA                           -->
     <!-- ========================================== -->
 
     <model name="buoy_blue_finish_1_2">
@@ -141,7 +138,7 @@
     </model>
 
     <!-- ========================================== -->
-    <!-- OBSTACLES (dengan collision lengkap)       -->
+    <!-- OBSTACLES                                  -->
     <!-- ========================================== -->
 
     <!-- Rintangan Biru -->
@@ -189,7 +186,7 @@
     </model>
 
     <!-- ========================================== -->
-    <!-- MARKER LINTASAN (dengan collision)         -->
+    <!-- MARKER LINTASAN                            -->
     <!-- ========================================== -->
 
     <!-- Area Atas -->
@@ -222,7 +219,7 @@
     <model name="buoy_green_right_3"><static>true</static><pose>2.2 1.0 0.05 0 0 0</pose><link name="l"><collision name="c"><geometry><sphere><radius>0.05</radius></sphere></geometry></collision><visual name="v"><geometry><sphere><radius>0.05</radius></sphere></geometry><material><ambient>0 0.8 0 1</ambient><diffuse>0 1 0 1</diffuse></material></visual></link></model>
 
     <!-- ========================================== -->
-    <!-- DINDING PEMBATAS (dipertebal 0.1 m)        -->
+    <!-- DINDING PEMBATAS                           -->
     <!-- ========================================== -->
 
     <model name="wall_left">
